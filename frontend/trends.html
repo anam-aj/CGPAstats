@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trends & Benchmarks — CGPA (cgpastats.in)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-[#f6f5f0] text-stone-800 font-sans antialiased">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-[#0b3b2c] text-stone-100 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 shrink-0">
+        <div class="px-2 h-8 rounded-lg bg-amber-400 text-[#0b3b2c] font-black flex items-center justify-center text-xs tracking-tight shadow-sm">
+          CGPA
+        </div>
+        <div class="leading-tight">
+          <span class="font-bold text-white tracking-tight text-sm block">cgpastats.in</span>
+          <span class="hidden lg:block text-[10px] text-emerald-200/80">Cohort Grade & Performance Analytics</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm">
+        <a href="/" class="px-3.5 py-1.5 rounded-lg font-medium text-emerald-100/80 hover:text-white hover:bg-white/10 transition">Overview</a>
+        <a href="/subjects" class="px-3.5 py-1.5 rounded-lg font-medium text-emerald-100/80 hover:text-white hover:bg-white/10 transition">Subjects</a>
+        <a href="/trends" class="px-3.5 py-1.5 rounded-lg font-semibold bg-white/15 text-white">Trends</a>
+        <a href="/methodology" class="px-3.5 py-1.5 rounded-lg font-medium text-emerald-100/80 hover:text-white hover:bg-white/10 transition">Methodology</a>
+        <a href="/about" class="px-3.5 py-1.5 rounded-lg font-medium text-emerald-100/80 hover:text-white hover:bg-white/10 transition">About</a>
+      </nav>
+
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-emerald-100 hover:bg-white/10 cursor-pointer" aria-label="Toggle Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <nav id="mobileNav" class="hidden md:hidden border-t border-white/10 px-4 py-3 space-y-1 text-sm bg-[#093225]">
+      <a href="/" class="block px-3 py-2 rounded-lg text-emerald-100/80 hover:bg-white/10">Overview</a>
+      <a href="/subjects" class="block px-3 py-2 rounded-lg text-emerald-100/80 hover:bg-white/10">Subjects</a>
+      <a href="/trends" class="block px-3 py-2 rounded-lg font-semibold bg-white/15 text-white">Trends</a>
+      <a href="/methodology" class="block px-3 py-2 rounded-lg text-emerald-100/80 hover:bg-white/10">Methodology</a>
+      <a href="/about" class="block px-3 py-2 rounded-lg text-emerald-100/80 hover:bg-white/10">About</a>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <div>
+      <h1 class="text-2xl font-bold text-stone-900">Programme Trends & Anonymized Benchmarks</h1>
+      <p class="text-sm text-stone-500">Cross-programme averages and top anonymized 30/70 weighted cohorts.</p>
+    </div>
+
+    <!-- Cross-Programme Comparison Chart -->
+    <section class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+      <h2 class="text-base font-bold text-stone-900 mb-4">Programme Comparison (Pass Rate vs. Mean Term-End)</h2>
+      <canvas id="trendChart" height="90"></canvas>
+    </section>
+
+    <!-- Anonymized 30/70 CGPA Leaderboard -->
+    <section class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-6 py-4 bg-[#faf8f3] border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-stone-900">Anonymized Top Performers (30/70 IGNOU Scale)</h2>
+          <p class="text-xs text-stone-500">Enrollment IDs are masked and student names are omitted for privacy.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <select id="modeSelect" class="bg-white border border-stone-300 rounded-lg px-3 py-1.5 font-semibold cursor-pointer">
+            <option value="raw">Raw Weighted (Exact)</option>
+            <option value="imputed">Imputed Projection</option>
+          </select>
+          <label class="flex items-center gap-1.5 text-stone-600 font-medium">
+            Min Courses:
+            <input
+              id="minCourses"
+              type="number"
+              value="5"
+              min="1"
+              max="40"
+              class="bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 w-16 font-mono text-stone-900"
+            />
+          </label>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-stone-50 text-[11px] uppercase text-stone-500 border-b border-stone-200">
+            <tr>
+              <th class="px-5 py-3">Masked ID</th>
+              <th class="px-5 py-3">Programme</th>
+              <th class="px-5 py-3">Courses</th>
+              <th class="px-5 py-3">Avg Term-End</th>
+              <th class="px-5 py-3">Avg Asgn</th>
+              <th class="px-5 py-3">CGPA</th>
+              <th class="px-5 py-3">Net %</th>
+              <th class="px-5 py-3">Grade</th>
+            </tr>
+          </thead>
+          <tbody id="leaderBody" class="divide-y divide-stone-100"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+
+    async function loadTrends() {
+      const res = await fetch('/api/cohort/trends');
+      if (!res.ok) return;
+      const data = await res.json();
+
+      new Chart(document.getElementById('trendChart'), {
+        type: 'bar',
+        data: {
+          labels: data.programmes.map(p => p.programme),
+          datasets: [
+            { label: 'Pass Rate %', data: data.programmes.map(p => p.pass_rate), backgroundColor: '#14532d', borderRadius: 6 },
+            { label: 'Mean Term-End', data: data.programmes.map(p => p.mean_term_end), backgroundColor: '#d97706', borderRadius: 6 }
+          ]
+        },
+        options: {
+          scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, max: 100, grid: { color: '#f5f5f4' } }
+          }
+        }
+      });
+    }
+
+    async function loadLeaderboard() {
+      const mode = document.getElementById('modeSelect').value;
+      const minC = document.getElementById('minCourses').value || 5;
+      const res = await fetch(`/api/cohort/leaderboard?mode=${encodeURIComponent(mode)}&min_courses=${encodeURIComponent(minC)}&limit=25`);
+      if (!res.ok) return;
+      const data = await res.json();
+
+      const tbody = document.getElementById('leaderBody');
+      if (!data.entries.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-5 py-8 text-center text-xs text-stone-400">No students match the minimum course filter (${minC}).</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = data.entries.map(r => `
+        <tr class="hover:bg-[#faf8f3]">
+          <td class="px-5 py-3 font-mono font-bold text-stone-900">${r.masked_enrollment}</td>
+          <td class="px-5 py-3 font-mono text-xs">${r.programme}</td>
+          <td class="px-5 py-3 font-mono">${r.courses_taken}</td>
+          <td class="px-5 py-3 font-mono">${r.avg_term_end}</td>
+          <td class="px-5 py-3 font-mono">${r.avg_assignment}</td>
+          <td class="px-5 py-3 font-mono font-bold text-emerald-800">${r.cgpa}</td>
+          <td class="px-5 py-3 font-mono font-bold text-amber-700">${r.net_percentage}%</td>
+          <td class="px-5 py-3 text-xs font-semibold">${r.letter_grade}</td>
+        </tr>`).join('');
+    }
+
+    document.getElementById('modeSelect').addEventListener('change', loadLeaderboard);
+    document.getElementById('minCourses').addEventListener('change', loadLeaderboard);
+
+    loadTrends();
+    loadLeaderboard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subjects Directory — CGPA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f6f5f0] text-stone-800 font-sans antialiased">
+
+  <header class="bg-[#0b3b2c] text-stone-100 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="px-2 h-8 rounded-lg bg-amber-400 text-[#0b3b2c] font-black flex items-center justify-center text-xs">CGPA</div>
+        <span class="font-bold text-white tracking-tight">Cohort Grade & Performance Analytics</span>
+      </a>
+      <nav class="flex items-center gap-1 text-sm">
+        <a href="/" class="px-3 py-1.5 rounded-lg text-emerald-100/80 hover:bg-white/10">Overview</a>
+        <a href="/subjects" class="px-3 py-1.5 rounded-lg font-semibold bg-white/15 text-white">Subjects</a>
+        <a href="/trends" class="px-3 py-1.5 rounded-lg text-emerald-100/80 hover:bg-white/10">Trends</a>
+        <a href="/methodology" class="px-3 py-1.5 rounded-lg text-emerald-100/80 hover:bg-white/10">Methodology</a>
+        <a href="/about" class="px-3 py-1.5 rounded-lg text-emerald-100/80 hover:bg-white/10">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-stone-900">Subject Directory</h1>
+        <p class="text-sm text-stone-500">Click any course code to inspect anonymized top Term-End scores.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <select id="progSelect" class="bg-white border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold"></select>
+        <input id="searchBox" type="text" placeholder="Filter course..." class="bg-white border border-stone-300 rounded-xl px-3.5 py-2 text-sm w-48 focus:outline-none focus:border-emerald-700" />
+      </div>
+    </div>
+
+    <!-- Course Detail Panel -->
+    <section id="courseDetail" class="hidden bg-white border-2 border-amber-400/70 rounded-2xl overflow-hidden shadow-sm">
+      <div class="px-6 py-4 bg-[#faf8f3] border-b border-stone-200 flex items-center justify-between">
+        <h2 id="detailTitle" class="font-mono font-bold text-stone-900">Course Top Scores</h2>
+        <button onclick="document.getElementById('courseDetail').classList.add('hidden')" class="text-xs text-stone-500 hover:text-stone-900 cursor-pointer">Close ✕</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-stone-50 text-[11px] uppercase text-stone-500 border-b border-stone-200">
+            <tr>
+              <th class="px-5 py-2.5">Student (Masked)</th>
+              <th class="px-5 py-2.5">Programme</th>
+              <th class="px-5 py-2.5">Assignment</th>
+              <th class="px-5 py-2.5">Theory</th>
+              <th class="px-5 py-2.5">Practical</th>
+              <th class="px-5 py-2.5">Status</th>
+            </tr>
+          </thead>
+          <tbody id="detailBody" class="divide-y divide-stone-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- All Courses Table -->
+    <section class="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-[#faf8f3] text-[11px] uppercase tracking-wider text-stone-500 border-b border-stone-200">
+            <tr>
+              <th class="px-6 py-3">Course Code</th>
+              <th class="px-6 py-3">Avg Term-End</th>
+              <th class="px-6 py-3">Avg Assignment</th>
+              <th class="px-6 py-3">Completion Rate</th>
+              <th class="px-6 py-3">Entries</th>
+              <th class="px-6 py-3">Backs</th>
+            </tr>
+          </thead>
+          <tbody id="coursesBody" class="divide-y divide-stone-100"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let allCourses = [];
+
+    async function inspectCourse(code) {
+      const prog = document.getElementById('progSelect').value;
+      const q = prog ? `?programme=${encodeURIComponent(prog)}` : '';
+      const res = await fetch(`/api/cohort/course/${encodeURIComponent(code)}${q}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      document.getElementById('detailTitle').textContent = `${data.course} — Top Anonymized Scores (${data.programme})`;
+      document.getElementById('detailBody').innerHTML = data.top_scores.map(r => `
+        <tr>
+          <td class="px-5 py-2.5 font-mono text-stone-700">${r.masked_enrollment}</td>
+          <td class="px-5 py-2.5 font-mono text-xs">${r.programme}</td>
+          <td class="px-5 py-2.5 font-mono">${r.assignment || '-'}</td>
+          <td class="px-5 py-2.5 font-mono font-semibold">${r.theory || '-'}</td>
+          <td class="px-5 py-2.5 font-mono font-semibold">${r.practical || '-'}</td>
+          <td class="px-5 py-2.5 text-xs">${r.status}</td>
+        </tr>`).join('');
+      document.getElementById('courseDetail').classList.remove('hidden');
+      document.getElementById('courseDetail').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderTable(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const rows = allCourses.filter(c => c.code.toLowerCase().includes(q));
+      document.getElementById('coursesBody').innerHTML = rows.map(c => `
+        <tr class="hover:bg-[#faf8f3] cursor-pointer" onclick="inspectCourse('${c.code}')">
+          <td class="px-6 py-3 font-mono font-bold text-emerald-900 underline">${c.code}</td>
+          <td class="px-6 py-3 font-mono font-semibold">${c.avg}</td>
+          <td class="px-6 py-3 font-mono">${c.avg_assignment}</td>
+          <td class="px-6 py-3 font-mono font-semibold ${c.pass_rate < 70 ? 'text-red-600' : 'text-emerald-700'}">${c.pass_rate}%</td>
+          <td class="px-6 py-3 font-mono text-stone-500">${c.total_entries.toLocaleString()}</td>
+          <td class="px-6 py-3 font-mono text-amber-700">${c.backs_entries.toLocaleString()}</td>
+        </tr>`).join('');
+    }
+
+    async function loadCourses(prog) {
+      const q = prog ? `?programme=${encodeURIComponent(prog)}` : '';
+      const res = await fetch(`/api/cohort/courses${q}`);
+      const data = await res.json();
+      allCourses = data.courses;
+      renderTable(document.getElementById('searchBox').value);
+    }
+
+    async function init() {
+      const res = await fetch('/api/cohort/programmes');
+      const data = await res.json();
+      const sel = document.getElementById('progSelect');
+      sel.innerHTML = `<option value="">ALL PROGRAMMES</option>` +
+        data.programmes.map(p => `<option value="${p}">${p}</option>`).join('');
+      await loadCourses('');
+    }
+
+    document.getElementById('progSelect').addEventListener('change', e => loadCourses(e.target.value));
+    document.getElementById('searchBox').addEventListener('input', e => renderTable(e.target.value));
+    init();
+  </script>
+</body>
+</html>

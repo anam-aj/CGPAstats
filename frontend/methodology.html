@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methodology — GradePulse</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f6f5f0] text-stone-800 font-sans antialiased">
+  <header class="bg-[#0b3b2c] text-stone-100 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-amber-400 text-[#0b3b2c] font-black flex items-center justify-center text-xs">GP</div>
+        <span class="font-bold text-white tracking-tight">GradePulse</span>
+      </a>
+      <nav class="flex items-center gap-1 text-sm">
+        <a href="/" class="px-3 py-1.5 rounded-lg text-emerald-100/80 hover:bg-white/10">Overview</a>
+        <a href="/subjects" class="px-3 py-1.5 rounded-lg text-emerald-100/80 hover:bg-white/10">Subjects</a>
+        <a href="/trends" class="px-3 py-1.5 rounded-lg text-emerald-100/80 hover:bg-white/10">Trends</a>
+        <a href="/methodology" class="px-3 py-1.5 rounded-lg font-semibold bg-white/15 text-white">Methodology</a>
+        <a href="/about" class="px-3 py-1.5 rounded-lg text-emerald-100/80 hover:bg-white/10">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <h1 class="text-3xl font-bold text-stone-900">Scoring & Analytics Methodology</h1>
+
+    <section class="bg-white border border-stone-200 rounded-2xl p-6 space-y-3 shadow-sm">
+      <h2 class="text-lg font-bold text-emerald-900">1. Weighted Course Percentage (30 / 70 Rule)</h2>
+      <p class="text-sm text-stone-600 leading-relaxed">
+        Each course score combines <strong>30% Assignment</strong> marks and <strong>70% Term-End</strong> marks.
+        For courses with both Theory and Practical components, the Term-End score is the mean of both non-zero components.
+      </p>
+    </section>
+
+    <section class="bg-white border border-stone-200 rounded-2xl p-6 space-y-3 shadow-sm">
+      <h2 class="text-lg font-bold text-emerald-900">2. IGNOU 10-Point Grade Scale</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
+        <div class="p-3 bg-[#faf8f3] rounded-xl border border-stone-200"><strong>85%+</strong> → 10 (O)</div>
+        <div class="p-3 bg-[#faf8f3] rounded-xl border border-stone-200"><strong>75–84%</strong> → 9 (A+)</div>
+        <div class="p-3 bg-[#faf8f3] rounded-xl border border-stone-200"><strong>65–74%</strong> → 8 (A)</div>
+        <div class="p-3 bg-[#faf8f3] rounded-xl border border-stone-200"><strong>55–64%</strong> → 7 (B+)</div>
+        <div class="p-3 bg-[#faf8f3] rounded-xl border border-stone-200"><strong>50–54%</strong> → 6 (B)</div>
+        <div class="p-3 bg-[#faf8f3] rounded-xl border border-stone-200"><strong>40–49%</strong> → 5 (C)</div>
+        <div class="p-3 bg-[#faf8f3] rounded-xl border border-stone-200"><strong>35–39%</strong> → 4 (D)</div>
+        <div class="p-3 bg-[#faf8f3] rounded-xl border border-stone-200"><strong><35%</strong> → 0 (F)</div>
+      </div>
+    </section>
+
+    <section class="bg-white border border-stone-200 rounded-2xl p-6 space-y-3 shadow-sm">
+      <h2 class="text-lg font-bold text-emerald-900">3. Raw vs. Imputed Projection & Backs</h2>
+      <ul class="list-disc pl-5 text-sm text-stone-600 space-y-2">
+        <li><strong>Raw Weighted Mode:</strong> Computes course averages strictly from recorded marks (unattempted components count as 0).</li>
+        <li><strong>Imputed Projection Mode:</strong> Replaces unattempted 0-score components with the student's own non-zero average to project expected standing.</li>
+        <li><strong>Backs Count:</strong> Counts courses where an attempted Theory or Practical score is strictly between 1 and 39.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

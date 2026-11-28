@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About & Privacy — GradePulse</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f6f5f0] text-stone-800 font-sans antialiased">
+  <header class="bg-[#0b3b2c] text-stone-100 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-amber-400 text-[#0b3b2c] font-black flex items-center justify-center text-xs">GP</div>
+        <span class="font-bold text-white tracking-tight">GradePulse</span>
+      </a>
+      <nav class="flex items-center gap-1 text-sm">
+        <a href="/" class="px-3 py-1.5 rounded-lg text-emerald-100/80 hover:bg-white/10">Overview</a>
+        <a href="/subjects" class="px-3 py-1.5 rounded-lg text-emerald-100/80 hover:bg-white/10">Subjects</a>
+        <a href="/trends" class="px-3 py-1.5 rounded-lg text-emerald-100/80 hover:bg-white/10">Trends</a>
+        <a href="/methodology" class="px-3 py-1.5 rounded-lg text-emerald-100/80 hover:bg-white/10">Methodology</a>
+        <a href="/about" class="px-3 py-1.5 rounded-lg font-semibold bg-white/15 text-white">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <h1 class="text-3xl font-bold text-stone-900">About GradePulse & Privacy Policy</h1>
+
+    <section class="bg-white border border-stone-200 rounded-2xl p-6 space-y-3 shadow-sm">
+      <h2 class="text-lg font-bold text-emerald-900">Privacy by Design</h2>
+      <p class="text-sm text-stone-600 leading-relaxed">
+        GradePulse is built to provide macro-level academic transparency without exposing personal identities:
+      </p>
+      <ul class="list-disc pl-5 text-sm text-stone-600 space-y-1.5">
+        <li>All public cohort dashboards, distributions, and benchmarks are strictly anonymized.</li>
+        <li>Student names and raw grade-card URLs are never returned by public API endpoints.</li>
+        <li>Enrollment numbers in public benchmark tables are masked (e.g., <code class="font-mono">2452****65</code>).</li>
+        <li>Personal audits require entering an exact enrollment number and display marks only.</li>
+      </ul>
+    </section>
+
+    <section class="bg-white border border-stone-200 rounded-2xl p-6 space-y-3 shadow-sm">
+      <h2 class="text-lg font-bold text-emerald-900">System Architecture</h2>
+      <p class="text-sm text-stone-600 leading-relaxed">
+        Powered by a decoupled Python ETL pipeline (<code class="font-mono">pdfplumber</code> + <code class="font-mono">requests</code>),
+        indexed SQLite storage, a FastAPI REST backend with Pydantic validation, and a Tailwind CSS + Chart.js frontend.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
