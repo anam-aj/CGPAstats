@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Real student datasets & databases (never commit PII)
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.csv
+*.xlsx
+*.pdf
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
