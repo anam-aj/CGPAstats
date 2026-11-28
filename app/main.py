@@ -1,14 +1,16 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, Request
+from fastapi.templating import Jinja2Templates
+# from fastapi.responses import FileResponse
 
 from app.database import ensure_indexes
 from app.routers import cohort, student
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
+templates = Jinja2Templates(directory=FRONTEND_DIR)
 
 
 @asynccontextmanager
@@ -36,25 +38,41 @@ def health_check():
 
 # HTML Page Routes
 @app.get("/", include_in_schema=False)
-def serve_index():
-    return FileResponse(FRONTEND_DIR / "index.html")
+def serve_index(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={"active_page": "overview"},
+    )
 
 
 @app.get("/subjects", include_in_schema=False)
-def serve_subjects():
-    return FileResponse(FRONTEND_DIR / "subjects.html")
+def serve_subjects(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="subjects.html",
+        context={"active_page": "subjects"})
 
 
 @app.get("/trends", include_in_schema=False)
-def serve_trends():
-    return FileResponse(FRONTEND_DIR / "trends.html")
+def serve_trends(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="trends.html",
+        context={"active_page": "trends"})
 
 
 @app.get("/methodology", include_in_schema=False)
-def serve_methodology():
-    return FileResponse(FRONTEND_DIR / "methodology.html")
+def serve_methodology(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="methodology.html",
+        context={"active_page": "methodology"})
 
 
 @app.get("/about", include_in_schema=False)
-def serve_about():
-    return FileResponse(FRONTEND_DIR / "about.html")
+def serve_about(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="about.html",
+        context={"active_page": "about"})
