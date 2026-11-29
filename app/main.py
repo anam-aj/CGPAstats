@@ -3,6 +3,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
 # from fastapi.responses import FileResponse
 
 from app.database import ensure_indexes
@@ -29,6 +30,7 @@ app = FastAPI(
 # Mount API routers
 app.include_router(cohort.router)
 app.include_router(student.router)
+app.mount("/static", StaticFiles(directory=FRONTEND_DIR / "static"), name="static")
 
 
 @app.get("/api/health", tags=["System"])

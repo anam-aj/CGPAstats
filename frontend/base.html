@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        CGPA -
+        {% block title %}
+        {% endblock %}
+    </title>
+    <link rel="stylesheet" href="/static/css/base.css" />
+    <script src="/static/js/base.js" defer></script>
+    {% block extra_head %}
+    {% endblock %}
+</head>
+
+<body>
+    <!-- TOP NAVIGATION BAR -->
+    <header class="site-header no-print">
+        <div class="container header-inner">
+            <a href="/" class="brand-link">
+                <div class="brand-badge">CGPA</div>
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="/" class="nav-link {{ 'active' if active_page == 'overview' else '' }}">Overview</a>
+                <a href="/subjects" class="nav-link {{ 'active' if active_page == 'subjects' else '' }}">Subjects</a>
+                <a href="/trends" class="nav-link {{ 'active' if active_page == 'trends' else '' }}">Trends</a>
+                <a href="/methodology"
+                    class="nav-link {{ 'active' if active_page == 'methodology' else '' }}">Methodology</a>
+                <a href="/about" class="nav-link {{ 'active' if active_page == 'about' else '' }}">About</a>
+            </nav>
+
+            <div class="header-right">
+                {% block header_right %}
+                {% endblock %}
+                <button id="mobileMenuBtn" type="button" class="mobile-menu-btn" aria-label="Toggle Menu">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <nav id="mobileNav" class="mobile-nav hidden">
+            <a href="/" class="nav-link {{ 'active' if active_page == 'overview' else '' }}">Overview</a>
+            <a href="/subjects" class="nav-link {{ 'active' if active_page == 'subjects' else '' }}">Subjects</a>
+            <a href="/trends" class="nav-link {{ 'active' if active_page == 'trends' else '' }}">Trends</a>
+            <a href="/methodology"
+                class="nav-link {{ 'active' if active_page == 'methodology' else '' }}">Methodology</a>
+            <a href="/about" class="nav-link {{ 'active' if active_page == 'about' else '' }}">About</a>
+        </nav>
+    </header>
+
+    <!-- MIDDLE PAGE AREA -->
+    <div class="page-wrapper">
+        {% block before_main %}
+        {% endblock %}
+        <main class="{% block main_class %}container main-content{% endblock %}">
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <!-- BOTTOM FOOTER RIBBON -->
+    {% block footer %}
+    <footer class="site-footer no-print">
+        <div class="container footer-inner">
+            <span class="footer-note">cgpastats.in • Anonymized academic cohort analytics. Student names are never
+                publicly exposed.</span>
+            <div class="footer-links">
+                <a href="/methodology">Methodology</a>
+                <a href="/about">About & Privacy</a>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+
+</body>
+
+</html>

@@ -1,0 +1,312 @@
+/* =========================================
+   1. Theme Colors & Basic Reset
+   ========================================= */
+:root {
+  --bg-page: #f6f5f0;
+  --bg-white: #ffffff;
+  --forest: #0b3b2c;
+  --forest-dark: #093225;
+  --amber: #fbbf24;
+  --text-main: #292524;
+  --text-muted: #78716c;
+  --text-dark: #1c1917;
+  --text-nav: rgba(209, 250, 229, 0.8);
+  --border-light: rgba(255, 255, 255, 0.1);
+  --border-stone: #e7e5e4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  overflow-x: clip;
+  line-height: 1.5;
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Reusable centered page container (matches max-w-6xl) */
+.container {
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+/* Global utility to hide elements toggled by JS */
+.hidden {
+  display: none !important;
+}
+
+/* =========================================
+   2. Top Navigation Bar
+   ========================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+  flex-shrink: 0;
+  background-color: var(--forest);
+  color: #f5f5f4;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.header-inner {
+  height: 4rem;
+  /* 64px */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* Brand Logo */
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.brand-badge {
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--amber);
+  color: var(--forest);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Desktop Links (hidden on small screens) */
+.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  padding: 0.375rem 0.875rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-nav);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link.active {
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Right Controls & Hamburger Button */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+}
+
+.mobile-menu-btn {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease;
+}
+
+.mobile-menu-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.mobile-menu-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: block;
+}
+
+/* Mobile Dropdown Menu */
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  background-color: var(--forest-dark);
+  border-top: 1px solid var(--border-light);
+}
+
+.mobile-nav .nav-link {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================
+   3. Main Content Area
+   ========================================= */
+.page-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  min-width: 0;
+}
+
+/* Adds vertical spacing between direct sections inside <main> (matches space-y-8) */
+.main-content>*+* {
+  margin-top: 2rem;
+}
+
+/* =========================================
+   4. Footer
+   ========================================= */
+.site-footer {
+  width: 100%;
+  flex-shrink: 0;
+  margin-top: auto;
+  background-color: var(--bg-white);
+  border-top: 1px solid var(--border-stone);
+}
+
+.footer-inner {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.footer-note {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  flex-shrink: 0;
+}
+
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.footer-links a:hover {
+  color: var(--text-dark);
+}
+
+/* =========================================
+   5. Responsive Rules (Tablet & Desktop)
+   ========================================= */
+
+/* Small screens and up (matches Tailwind sm:) */
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+/* Medium screens and up (matches Tailwind md:) */
+@media (min-width: 768px) {
+  .header-inner {
+    gap: 0;
+  }
+
+  .brand-link {
+    flex: none;
+  }
+
+  .desktop-nav {
+    display: flex;
+    margin-left: auto;
+    /* Pushes the menu items all the way to the right */
+  }
+
+  /* Adds spacing only if a page puts extra controls inside header_right */
+  .header-right>*:not(.mobile-menu-btn) {
+    margin-left: 0.75rem;
+  }
+
+  .mobile-menu-btn,
+  .mobile-nav {
+    display: none;
+  }
+}
+
+/* =========================================
+   6. Print Styles
+   ========================================= */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+}
